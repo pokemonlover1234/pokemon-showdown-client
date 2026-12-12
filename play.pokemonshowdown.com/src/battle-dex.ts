@@ -1151,13 +1151,14 @@ export const Dex = new class implements ModdedDex {
 			// @ts-expect-error safe, but too lazy to cast
 			id = toID(pokemon.volatiles.formechange[1]);
 		}
-		let num = this.getPokemonIconNum(id, pokemon?.gender === 'F', facingLeft);
+		let sprite = this.getSpriteData(id, true, {
+			gender: pokemon?.gender === 'F' ? "F" : pokemon?.gender === "M" ? "M" : "N",
+			mod: this.modid, noScale: true,
+		});
 
-		let top = Math.floor(num / 12) * 30;
-		let left = (num % 12) * 40;
 		let fainted = ((pokemon as Pokemon | ServerPokemon)?.fainted ?
 			`;opacity:.3;filter:grayscale(100%) brightness(.5)` : ``);
-		return `background:transparent url(${Dex.resourcePrefix}sprites/pokemonicons-sheet.png?v22) no-repeat scroll -${left}px -${top}px${fainted}`;
+		return `background:transparent url(${sprite.url}) no-repeat scroll height=30px width=auto${fainted}`;
 	}
 
 	getTeambuilderSpriteData(pokemon: any, dex: ModdedDex = Dex): TeambuilderSpriteData {
@@ -1185,7 +1186,7 @@ export const Dex = new class implements ModdedDex {
 		}
 		const spriteData: TeambuilderSpriteData = {
 			spriteid,
-			spriteDir: 'sprites/dex',
+			spriteDir: 'sprites/gen5',
 			x: -2,
 			y: -3,
 		};
@@ -1194,17 +1195,17 @@ export const Dex = new class implements ModdedDex {
 		if (Dex.prefs('nopastgens')) gen = 9;
 		if (Dex.prefs('bwgfx') && gen > 5) gen = 5;
 		// TODO: refactor after we get home sprites for Z-A Megas and Eternal Floette
-		let homeExists = (!species.isNonstandard || !['CAP', 'Custom'].includes(species.isNonstandard) ||
-			species.id === "xerneasneutral") && ![
-			"floetteeternal", "pichuspikyeared", "pikachubelle", "pikachucosplay", "pikachulibre", "pikachuphd", "pikachupopstar", "pikachurockstar",
-		].includes(species.id) && !(species.isMega && species.gen === 9);
-		if (gen >= 8 && homeExists) {
-			spriteData.spriteDir = 'sprites/home-centered';
-			spriteData.x = 8;
-			spriteData.y = 10;
-			spriteData.h = 96;
-			return spriteData;
-		}
+		// let homeExists = (!species.isNonstandard || !['CAP', 'Custom'].includes(species.isNonstandard) ||
+		// 	species.id === "xerneasneutral") && ![
+		// 	"floetteeternal", "pichuspikyeared", "pikachubelle", "pikachucosplay", "pikachulibre", "pikachuphd", "pikachupopstar", "pikachurockstar",
+		// ].includes(species.id) && !(species.isMega && species.gen === 9);
+		// if (gen >= 8 && homeExists) {
+		// 	spriteData.spriteDir = 'sprites/home-centered';
+		// 	spriteData.x = 8;
+		// 	spriteData.y = 10;
+		// 	spriteData.h = 96;
+		// 	return spriteData;
+		// }
 		let xydexExists = (!species.isNonstandard || species.isNonstandard === 'Past' || species.isNonstandard === 'CAP') || [
 			"pikachustarter", "eeveestarter", "meltan", "melmetal", "pokestarufo", "pokestarufo2", "pokestarbrycenman", "pokestarmt", "pokestarmt2", "pokestargiant", "pokestarhumanoid", "pokestarmonster", "pokestarf00", "pokestarf002", "pokestarspirit",
 		].includes(species.id);
