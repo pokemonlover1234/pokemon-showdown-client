@@ -1158,7 +1158,7 @@ export const Dex = new class implements ModdedDex {
 
 		let fainted = ((pokemon as Pokemon | ServerPokemon)?.fainted ?
 			`;opacity:.3;filter:grayscale(100%) brightness(.5)` : ``);
-		return `background:transparent url(${sprite.url}) no-repeat scroll center / contain;`;
+		return `background:transparent url(${sprite.url}) no-repeat scroll center / contain${fainted}`;
 	}
 
 	getTeambuilderSpriteData(pokemon: any, dex: ModdedDex = Dex): TeambuilderSpriteData {
